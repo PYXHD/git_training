@@ -1,0 +1,230 @@
+PARCOURS PRATIQUE – GIT, GITHUB ET GITLAB Feuille de route de travail
+
+OBJECTIF GENERAL Construire progressivement un environnement de
+développement organisé autour de Gitflow, afin de comprendre et
+pratiquer les commandes Git dans des situations concrètes. Le projet
+servira de terrain d’entraînement : les notions seront étudiées,
+testées, observées et réutilisées dans notre workflow.
+
+Le support de formation « Git avancé : GitHub et GitLab » et les autres
+supports Visiplus serviront de références pédagogiques. Le parcours
+ci-dessous réorganise les notions pour leur donner une progression
+cohérente.
+
+============================================================ NOTRE
+WORKFLOW : GITFLOW
+============================================================
+
+Branches principales - main : versions stables et officielles du
+projet. - develop : branche centrale d’intégration des développements.
+
+Branches de travail - feature/nom-fonctionnalite : développement d’une
+nouvelle fonctionnalité. - bug/nom-correction : correction d’un bug. -
+release/x.y.z : préparation d’une livraison. - hotfix/nom-correction :
+correction urgente en production. - support/nom-version : branche
+éventuelle dédiée à une phase de support ou de maintenance.
+
+Principes de fonctionnement - On ne développe pas directement sur
+main. - Les fonctionnalités et corrections sont développées sur des
+branches dédiées. - Les branches feature et bug partent généralement de
+develop et y sont réintégrées une fois terminées. - Une branche release
+est créée depuis develop pour préparer une livraison. Elle ne reçoit pas
+de nouvelles fonctionnalités. - Une release validée est fusionnée dans
+main et dans develop. - Les versions officielles de main sont
+identifiées avec des tags. - Une branche hotfix part de main pour
+corriger rapidement un problème en production. La correction doit
+ensuite être réintégrée dans develop.
+
+============================================================ PHASE 1 –
+PREPARER ET COMPRENDRE LE DEPOT
+============================================================
+
+Objectif : comprendre la structure d’un dépôt Git et savoir observer son
+état.
+
+Notions à travailler - Initialisation : git init et configuration. -
+Structure du dépôt : espace de travail et dossier .git. - Cycle de vie :
+Working Directory, Staging Area et Repository. - Commit : création,
+historique et messages. - Objets Git : Blob, Tree et Commit. -
+Identification des objets : SHA-1 et SHA-256. - Références : HEAD,
+branches et pointeurs. - Inspection de l’état et de l’historique.
+
+Commandes à pratiquer git status git add git commit git log git show git
+diff git cat-file git ls-tree
+
+Points à comprendre - Comment Git mémorise les modifications. - Comment
+les commits s’articulent entre eux. - Comment les arbres et les blobs
+représentent le contenu du projet. - Comment HEAD et les références
+permettent de se repérer dans l’historique.
+
+============================================================ PHASE 2 –
+LES BRANCHES ET GITFLOW
+============================================================
+
+Objectif : organiser le développement avec des branches ayant chacune un
+rôle précis.
+
+Notions à travailler - Création de branches. - Changement de branche. -
+Renommage, suppression et affichage des branches. - Branches locales et
+branches de suivi distant. - Fusion avec merge. - Fast-forward et
+–no-ff. - Détection et résolution des conflits. - Application du
+workflow Gitflow : main, develop, feature, bug, release, hotfix et
+support.
+
+Commandes et opérations à pratiquer git branch git switch git checkout
+git merge
+
+Exercices - Créer une fonctionnalité depuis develop. - Développer
+plusieurs fonctionnalités simultanément. - Fusionner plusieurs
+branches. - Provoquer volontairement un conflit et le résoudre. -
+Corriger un bug sur une branche dédiée. - Préparer une release. -
+Simuler une correction urgente en production. - Observer le graphe des
+branches et l’évolution de l’historique.
+
+============================================================ PHASE 3 –
+MANIPULER L’HISTORIQUE
+============================================================
+
+Objectif : comprendre précisément les opérations qui modifient ou
+réorganisent l’historique Git.
+
+Notions à travailler - merge : fusionner deux historiques. - rebase :
+repositionner les commits d’une branche sur une autre base. - rebase
+interactif : réorganiser, modifier, supprimer ou regrouper des
+commits. - cherry-pick : récupérer un commit précis. - revert : annuler
+les effets d’un commit en créant un nouveau commit. - reset : déplacer
+HEAD et modifier l’état du dépôt. - restore : restaurer des fichiers. -
+stash : mettre temporairement de côté des modifications. - reflog :
+retrouver les déplacements de HEAD. - tag : marquer une version. - HEAD
+détaché et commits non rattachés à une branche.
+
+Points à comprendre - Différence entre historique linéaire et historique
+avec ramifications. - Relations entre commits parents et commits de
+fusion. - Différences entre merge et rebase. - Gestion des conflits
+pendant un rebase. - Réorganisation de commits avec rebase -i. -
+Différences entre reset –soft, –mixed et –hard. - Différence entre
+reset, restore et revert. - Récupération d’un travail après une
+manipulation incorrecte. - Objets dangling et unreachable.
+
+Commandes à pratiquer git merge git rebase git rebase -i git cherry-pick
+git revert git reset git restore git stash git reflog git tag
+
+============================================================ PHASE 4 –
+TRAVAILLER AVEC LES DEPOTS DISTANTS
+============================================================
+
+Objectif : synchroniser le dépôt local avec un dépôt distant et
+comprendre les échanges.
+
+Notions à travailler - Dépôts distants et commande remote. - Origine du
+nom origin. - Récupération avec fetch. - Récupération et intégration
+avec pull. - Publication avec push. - Clonage avec clone. - Branches de
+suivi distant. - Branches upstream. - Divergences entre historique local
+et distant. - Authentification HTTPS et SSH. - Création et utilisation
+de clés SSH.
+
+Commandes à pratiquer git remote git clone git fetch git pull git push
+git push -u
+
+Exercices - Connecter le dépôt local à GitHub. - Publier les branches
+nécessaires. - Récupérer des modifications faites directement sur
+GitHub. - Provoquer une divergence entre le dépôt local et le dépôt
+distant. - Résoudre cette divergence sans dégrader inutilement
+l’historique. - Comprendre le rôle des références telles que origin/main
+et origin/develop.
+
+============================================================ PHASE 5 –
+GITHUB ET GITLAB : COLLABORER
+============================================================
+
+Objectif : comprendre les mécanismes de collaboration autour d’un dépôt
+distant.
+
+Notions à travailler - Création et configuration de dépôts distants. -
+Gestion des accès et permissions. - Pull Requests sur GitHub. - Merge
+Requests sur GitLab. - Fork et contribution à un dépôt externe. -
+Synchronisation d’un fork avec le dépôt d’origine (upstream). -
+Protection des branches. - Tags et releases. - Premiers usages de GitHub
+CLI.
+
+Exercices - Créer ou configurer un dépôt distant. - Simuler une
+contribution depuis un fork. - Récupérer les changements du dépôt
+d’origine. - Proposer une contribution avec une Pull Request ou une
+Merge Request. - Examiner les protections de branches et leurs
+objectifs.
+
+============================================================ PHASE 6 –
+AUTOMATISATION ET ADMINISTRATION AVANCEE
+============================================================
+
+Objectif : comprendre les mécanismes qui sécurisent, automatisent et
+optimisent un dépôt.
+
+Notions à travailler - Hooks Git : scripts déclenchés automatiquement
+lors de certaines opérations. - .gitignore : exclusion de fichiers. -
+.gitattributes : règles de gestion des fichiers. - Git LFS : gestion des
+fichiers volumineux. - Sous-modules : utilisation de dépôts Git
+imbriqués. - Maintenance et optimisation du dépôt. - Objets dangling et
+unreachable. - Garbage collection : nettoyage de la base d’objets. -
+Premiers principes de CI/CD avec GitHub Actions.
+
+Point d’attention Distinguer les opérations courantes d’un développeur
+des opérations d’administration et de maintenance d’un dépôt.
+
+============================================================ METHODE DE
+TRAVAIL ============================================================
+
+Pour chaque notion, suivre la même démarche :
+
+1.  COMPRENDRE Expliquer ce que fait Git, pourquoi la fonctionnalité
+    existe et dans quel contexte elle est utile.
+
+2.  OBSERVER Examiner l’état du dépôt, les fichiers, les références et
+    l’historique avant toute manipulation.
+
+3.  PRATIQUER Réaliser les opérations soi-même. Ne pas donner
+    systématiquement les commandes à l’avance : chercher à raisonner et
+    à les retrouver.
+
+4.  ANALYSER Observer ce qui a changé dans les fichiers, les branches,
+    les pointeurs et l’historique.
+
+5.  METTRE EN SITUATION Réutiliser la notion dans le workflow Gitflow du
+    projet.
+
+6.  VALIDER LES ACQUIS Répondre à quelques questions ou réaliser un
+    exercice sans assistance afin de vérifier la compréhension.
+
+============================================================ REGLES DE
+NOTRE PROJET
+============================================================
+
+-   main est la branche de production et contient les versions stables.
+-   develop est la branche d’intégration.
+-   Aucun développement direct sur main.
+-   Chaque fonctionnalité possède sa propre branche.
+-   Les corrections suivent une convention de nommage claire.
+-   Les messages de commit sont explicites et cohérents.
+-   Les branches ne sont pas supprimées systématiquement dès leur fusion
+    : on observe d’abord leur comportement et leur historique.
+-   Des situations volontairement imparfaites seront créées pour
+    apprendre à réparer un historique.
+-   Les releases sont fusionnées dans main et develop.
+-   Les hotfix issus de main sont également réintégrés dans develop.
+
+============================================================ OBJECTIF
+FINAL ============================================================
+
+A la fin du parcours, être capable de : - Lire et comprendre un graphe
+Git, même complexe. - Comprendre les relations entre commits, arbres,
+blobs, branches et références. - Choisir entre merge, rebase,
+cherry-pick, revert et reset selon la situation. - Anticiper les
+conséquences d’une commande avant de l’exécuter. - Résoudre des conflits
+de fusion et de rebase. - Organiser un projet avec Gitflow. -
+Synchroniser efficacement un dépôt local et distant. - Collaborer avec
+GitHub et GitLab. - Comprendre les mécanismes avancés d’administration
+et d’automatisation.
+
+Principe directeur : ne pas apprendre les commandes par cœur sans les
+comprendre. Chaque notion doit être reliée à un besoin concret de notre
+workflow.
